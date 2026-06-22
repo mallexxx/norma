@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/exec"
@@ -213,6 +214,8 @@ func (f *Factory) Build(ctx context.Context, req BuildRequest) (agent.Agent, err
 	if err != nil {
 		return nil, err
 	}
+
+	slog.Info("norma-tools", "version", hostedagent.OpenAIVersion, "build", hostedagent.BuildTag)
 
 	ag, err := create(ctx, cfg, req, f, resolvedMCP)
 	if err != nil {
